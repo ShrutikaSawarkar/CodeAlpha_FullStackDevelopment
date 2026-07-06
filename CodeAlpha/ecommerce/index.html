@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>Simple E-Commerce</h1>
+
+<div id="products"></div>
+
+<h2>Cart</h2>
+
+<ul id="cart"></ul>
+
+<button onclick="checkout()">
+Place Order
+</button>
+
+<script>
+
+let cart=[];
+
+fetch('/products')
+
+.then(res=>res.json())
+
+.then(data=>{
+
+data.forEach(p=>{
+
+document.getElementById("products")
+.innerHTML +=
+
+`
+<div class="card">
+
+<img src="${p.image}">
+
+<h3>${p.name}</h3>
+
+<p>₹${p.price}</p>
+
+<button onclick="addCart(${p.id},
+'${p.name}')">
+
+Add Cart
+
+</button>
+
+</div>
+`;
+
+});
+
+});
+
+function addCart(id,name){
+
+cart.push({id,name});
+
+document.getElementById("cart")
+.innerHTML +=
+
+`<li>${name}</li>`;
+
+}
+
+function checkout(){
+
+fetch('/order',{
+
+method:'POST',
+
+headers:{
+'Content-Type':
+'application/json'
+},
+
+body:
+JSON.stringify(cart)
+
+})
+
+.then(res=>res.text())
+
+.then(alert);
+
+}
+
+</script>
+
+</body>
+
+</html>
